@@ -1,0 +1,27 @@
+# DIRAC-input Workflow Orchestrator configuration
+
+# Directory containing DIRAC transformation bundles
+# Expected structure:
+#   Transformations/<Name>.transformation.json
+#   PluginInput/<Name>.inputdata.json
+#   Tasks/<Name>.tasks.json  (optional, pre-split)
+input_dir: "input"
+
+# How often to poll for new transformation bundles (seconds)
+poll_interval: 300
+
+# Work directory for persisted transformation data and micro agent jobs
+work_dir: "work"
+
+# Paths (relative to work_dir or absolute)
+sitelist: "/workspace/samples/htcondor/sitelist.txt"
+proxy: "/workspace/x509up_u8440"  # Use env or literal path
+
+# HTCondor (required for job submission)
+schedd_name: "crab3@vocms059.cern.ch"
+collector: "vocms4100.cern.ch:9618"
+idtoken: "/workspace/token.idtoken"  # Path to HTCondor ID token for remote schedd auth
+htcondor_debug: true
+
+# Optional: use Go MAM instead of Python (requires: make -C src/go/micro_agent_monitor build)
+# mam_impl: "go"
